@@ -1,0 +1,430 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{{ name }} | Professional Resume</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #e8ecf1;
+        font-family: "Segoe UI", sans-serif;
+        padding: 40px;
+      }
+
+      .resume {
+        max-width: 1100px;
+        margin: auto;
+        background: white;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .header {
+        background: #12355b;
+        color: white;
+        padding: 45px;
+      }
+
+      .header h1 {
+        font-size: 42px;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .header h4 {
+        font-weight: 400;
+        letter-spacing: 2px;
+        color: #d5d5d5;
+      }
+
+      .contact {
+        margin-top: 25px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+
+      .contact span {
+        font-size: 15px;
+      }
+
+      .contact i {
+        margin-right: 8px;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 35% 65%;
+      }
+
+      .left {
+        background: #f4f6f9;
+        padding: 35px;
+      }
+
+      .right {
+        padding: 35px;
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 18px;
+        color: #12355b;
+        border-bottom: 3px solid #12355b;
+        padding-bottom: 8px;
+      }
+
+      .profile {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .profile img {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        border: 5px solid #12355b;
+        object-fit: cover;
+      }
+
+      .profile h3 {
+        margin-top: 20px;
+        font-size: 28px;
+      }
+
+      .profile p {
+        color: gray;
+      }
+
+      .skill {
+        margin-bottom: 18px;
+      }
+
+      .progress {
+        height: 10px;
+      }
+
+      .section {
+        margin-bottom: 35px;
+      }
+
+      .timeline {
+        border-left: 3px solid #12355b;
+        padding-left: 20px;
+      }
+
+      .item {
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .item::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        background: #12355b;
+        border-radius: 50%;
+        position: absolute;
+        left: -28px;
+        top: 6px;
+      }
+
+      .item h4 {
+        margin-bottom: 5px;
+      }
+
+      .item span {
+        color: gray;
+        font-size: 14px;
+      }
+
+      .item p {
+        margin-top: 10px;
+        line-height: 28px;
+        text-align: justify;
+      }
+
+      .buttons {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      @media (max-width: 900px) {
+        .content {
+          grid-template-columns: 100%;
+        }
+      }
+
+      @media print {
+        .buttons {
+          display: none;
+        }
+
+        body {
+          padding: 0;
+          background: white;
+        }
+
+        .resume {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="buttons">
+      <a href="{% url 'info' %}" class="btn btn-primary">
+        <i class="fa fa-arrow-left"></i>
+
+        Back To Form
+      </a>
+
+      <button onclick="window.print()" class="btn btn-success">
+        <i class="fa fa-print"></i>
+
+        Print Resume
+      </button>
+    </div>
+
+    <div class="resume">
+      <div class="header">
+        <h1>{{ name }}</h1>
+
+        <h4>Software Developer</h4>
+
+        <div class="contact">
+          <span>
+            <i class="fa-solid fa-envelope"></i>
+
+            {{ email }}
+          </span>
+
+          <span>
+            <i class="fa-solid fa-phone"></i>
+
+            {{ mobile }}
+          </span>
+
+          <span>
+            <i class="fa-solid fa-location-dot"></i>
+
+            {{ address }}
+          </span>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="left">
+          <div class="profile">
+             {% if photo_base64 %}
+            <img
+              src="data:{{ photo_content_type }};base64,{{ photo_base64 }}"
+              alt="Profile"
+              class="img-fluid rounded-circle"/>
+          {% else %}
+            <img
+                src="{% static 'images/headshot.jpg' %}"
+                alt="Profile"
+                class="img-fluid rounded-circle"/>
+          {% endif %}
+
+            <h3>{{ name }}</h3>
+
+            <p>Software Developer</p>
+          </div>
+
+          <div class="section">
+            <h3 class="title">Career Objective</h3>
+
+            <p style="line-height: 28px">
+              Seeking a challenging position where I can apply my technical
+              skills, problem-solving abilities, and creativity while
+              contributing to the success of the organization.
+            </p>
+          </div>
+
+          <div class="section">
+            <h3 class="title">Skills</h3>
+
+            <div class="skill">
+              <p>{{ skills_1 }}</p>
+
+              <div class="progress">
+                <div class="progress-bar bg-primary" style="width: 95%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <p>{{ skills_2 }}</p>
+
+              <div class="progress">
+                <div class="progress-bar bg-success" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <p>{{ skills_3 }}</p>
+
+              <div class="progress">
+                <div class="progress-bar bg-warning" style="width: 85%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <p>{{ skills_4 }}</p>
+
+              <div class="progress">
+                <div class="progress-bar bg-danger" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right">
+          <!-- ========================= -->
+          <!-- WORK EXPERIENCE -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">Work Experience</h3>
+
+            <div class="timeline">
+              <div class="item">
+                <h4>{{ experience_1_title }}</h4>
+
+                <span>{{ experience_1_dur }}</span>
+
+                <p>{{ experience_1_desc }}</p>
+              </div>
+
+              {% if experience_2_title %}
+
+              <div class="item">
+                <h4>{{ experience_2_title }}</h4>
+
+                <span>{{ experience_2_dur }}</span>
+
+                <p>{{ experience_2_desc }}</p>
+              </div>
+
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- ========================= -->
+          <!-- EDUCATION -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">Education</h3>
+
+            <div class="timeline">
+              <div class="item">
+                <h4>{{ education_1 }}</h4>
+
+                <span>{{ education_1_dur }}</span>
+
+                <p>
+                  Score :
+                  <strong>{{ education1_score }}</strong>
+                </p>
+              </div>
+
+              {% if education_2 %}
+
+              <div class="item">
+                <h4>{{ education_2 }}</h4>
+
+                <span>{{ education_2_dur }}</span>
+
+                <p>
+                  Score :
+                  <strong>{{ education2_score }}</strong>
+                </p>
+              </div>
+
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- ========================= -->
+          <!-- PERSONAL DETAILS -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">Personal Details</h3>
+
+            <table class="table table-striped table-bordered">
+              <tr>
+                <th width="30%">Full Name</th>
+
+                <td>{{ name }}</td>
+              </tr>
+
+              <tr>
+                <th>Email</th>
+
+                <td>{{ email }}</td>
+              </tr>
+
+              <tr>
+                <th>Mobile</th>
+
+                <td>{{ mobile }}</td>
+              </tr>
+
+              <tr>
+                <th>Address</th>
+
+                <td>{{ address }}</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- ========================= -->
+          <!-- DECLARATION -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">Declaration</h3>
+
+            <p style="line-height: 30px; text-align: justify">
+              I hereby declare that the information provided in this resume is
+              true and correct to the best of my knowledge and belief. I
+              understand that any false information may result in
+              disqualification from employment.
+            </p>
+
+            <br /><br />
+
+            <div style="text-align: right">
+              <h4>{{ name }}</h4>
+
+              <small>Signature</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

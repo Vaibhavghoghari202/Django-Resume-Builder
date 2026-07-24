@@ -1,0 +1,520 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{{ name }} | Creative Resume</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #eceff3;
+        padding: 30px;
+      }
+
+      .resume {
+        max-width: 1150px;
+        margin: auto;
+        background: white;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+      }
+
+      .header {
+        background: linear-gradient(135deg, #6c63ff, #00c9a7);
+        color: white;
+        padding: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+      }
+
+      .profile img {
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        border: 6px solid white;
+        object-fit: cover;
+        margin-right: 35px;
+      }
+
+      .profile h1 {
+        font-size: 42px;
+        font-weight: bold;
+      }
+
+      .profile h5 {
+        font-weight: 400;
+        margin-top: 8px;
+        letter-spacing: 2px;
+      }
+
+      .contact {
+        text-align: right;
+      }
+
+      .contact p {
+        margin-bottom: 10px;
+        font-size: 15px;
+      }
+
+      .contact i {
+        width: 22px;
+      }
+
+      .container-body {
+        display: grid;
+        grid-template-columns: 32% 68%;
+      }
+
+      .left {
+        background: #1f2937;
+        color: white;
+        padding: 35px;
+      }
+
+      .right {
+        padding: 40px;
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid #00c9a7;
+      }
+
+      .skill {
+        margin-bottom: 18px;
+      }
+
+      .skill-name {
+        margin-bottom: 6px;
+      }
+
+      .progress {
+        height: 9px;
+        background: #444;
+      }
+
+      .progress-bar {
+        background: #00c9a7;
+      }
+
+      .card-skill {
+        background: #374151;
+        padding: 12px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+      }
+
+      .buttons {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .section {
+        margin-bottom: 35px;
+      }
+
+      .section p {
+        line-height: 30px;
+        text-align: justify;
+      }
+
+      .timeline {
+        border-left: 4px solid #6c63ff;
+        padding-left: 20px;
+      }
+
+      .item {
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .item::before {
+        content: "";
+        width: 15px;
+        height: 15px;
+        background: #00c9a7;
+        border-radius: 50%;
+        position: absolute;
+        left: -30px;
+        top: 5px;
+      }
+
+      .item h4 {
+        font-weight: bold;
+      }
+
+      .item span {
+        font-size: 14px;
+        color: gray;
+      }
+
+      .item p {
+        margin-top: 10px;
+      }
+
+      @media (max-width: 900px) {
+        .header {
+          text-align: center;
+          justify-content: center;
+        }
+
+        .profile {
+          flex-direction: column;
+        }
+
+        .profile img {
+          margin-right: 0;
+          margin-bottom: 20px;
+        }
+
+        .contact {
+          margin-top: 20px;
+          text-align: center;
+        }
+
+        .container-body {
+          grid-template-columns: 100%;
+        }
+      }
+
+      @media print {
+        .buttons {
+          display: none;
+        }
+
+        body {
+          padding: 0;
+          background: white;
+        }
+
+        .resume {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="buttons">
+      <a href="{% url 'info' %}" class="btn btn-primary">
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back To Form
+      </a>
+
+      <button onclick="window.print()" class="btn btn-success">
+        <i class="fa-solid fa-print"></i>
+
+        Print Resume
+      </button>
+    </div>
+
+    <div class="resume">
+      <div class="header">
+        <div class="profile">
+           {% if photo_base64 %}
+            <img
+              src="data:{{ photo_content_type }};base64,{{ photo_base64 }}"
+              alt="Profile"
+              class="img-fluid rounded-circle"/>
+          {% else %}
+            <img
+                src="{% static 'images/headshot.jpg' %}"
+                alt="Profile"
+                class="img-fluid rounded-circle"/>
+          {% endif %}
+
+          <div>
+            <h1>{{ name }}</h1>
+
+            <h5>SOFTWARE DEVELOPER</h5>
+          </div>
+        </div>
+
+        <div class="contact">
+          <p>
+            <i class="fa-solid fa-envelope"></i>
+
+            {{ email }}
+          </p>
+
+          <p>
+            <i class="fa-solid fa-phone"></i>
+
+            {{ mobile }}
+          </p>
+
+          <p>
+            <i class="fa-solid fa-location-dot"></i>
+
+            {{ address }}
+          </p>
+        </div>
+      </div>
+
+      <div class="container-body">
+        <div class="left">
+          <h3 class="title">
+            <i class="fa-solid fa-user"></i>
+
+            About Me
+          </h3>
+
+          <p>
+            Passionate software developer with strong problem-solving skills and
+            a desire to build innovative and user-friendly applications.
+            Dedicated to continuous learning and delivering high-quality
+            solutions.
+          </p>
+
+          <br />
+
+          <h3 class="title">
+            <i class="fa-solid fa-lightbulb"></i>
+
+            Skills
+          </h3>
+
+          {% if skills_1 %}
+          <div class="card-skill">
+            <div class="skill-name">{{ skills_1 }}</div>
+            <div class="progress">
+              <div class="progress-bar" style="width: 95%"></div>
+            </div>
+          </div>
+          {% endif %} {% if skills_2 %}
+          <div class="card-skill">
+            <div class="skill-name">{{ skills_2 }}</div>
+            <div class="progress">
+              <div class="progress-bar bg-warning" style="width: 90%"></div>
+            </div>
+          </div>
+          {% endif %} {% if skills_3 %}
+          <div class="card-skill">
+            <div class="skill-name">{{ skills_3 }}</div>
+            <div class="progress">
+              <div class="progress-bar bg-danger" style="width: 85%"></div>
+            </div>
+          </div>
+          {% endif %} {% if skills_4 %}
+          <div class="card-skill">
+            <div class="skill-name">{{ skills_4 }}</div>
+            <div class="progress">
+              <div class="progress-bar bg-info" style="width: 80%"></div>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="right">
+          <div class="section">
+            <h3 class="title">
+              <i class="fa-solid fa-bullseye"></i>
+
+              Career Objective
+            </h3>
+
+            <p>
+              Seeking an opportunity to contribute my technical expertise,
+              creativity, and dedication to a progressive organization while
+              continuously learning and growing as a software professional.
+            </p>
+          </div>
+          <!-- ========================= -->
+          <!-- EXPERIENCE -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">
+              <i class="fa-solid fa-briefcase"></i>
+
+              Work Experience
+            </h3>
+
+            <div class="timeline">
+              <div class="item">
+                <h4>{{ experience_1_title }}</h4>
+
+                <span>{{ experience_1_dur }}</span>
+
+                <p>{{ experience_1_desc }}</p>
+              </div>
+
+              {% if experience_2_title %}
+
+              <div class="item">
+                <h4>{{ experience_2_title }}</h4>
+
+                <span>{{ experience_2_dur }}</span>
+
+                <p>{{ experience_2_desc }}</p>
+              </div>
+
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- ========================= -->
+          <!-- EDUCATION -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">
+              <i class="fa-solid fa-graduation-cap"></i>
+
+              Education
+            </h3>
+
+            <div class="timeline">
+              <div class="item">
+                <h4>{{ education_1 }}</h4>
+
+                <span>{{ education_1_dur }}</span>
+
+                <p>
+                  Score :
+                  <strong>{{ education1_score }}</strong>
+                </p>
+              </div>
+
+              {% if education_2 %}
+
+              <div class="item">
+                <h4>{{ education_2 }}</h4>
+
+                <span>{{ education_2_dur }}</span>
+
+                <p>
+                  Score :
+                  <strong>{{ education2_score }}</strong>
+                </p>
+              </div>
+
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- ========================= -->
+          <!-- PERSONAL DETAILS -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">
+              <i class="fa-solid fa-address-card"></i>
+
+              Personal Details
+            </h3>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <strong>Name</strong>
+
+                    <hr />
+
+                    {{ name }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <strong>Email</strong>
+
+                    <hr />
+
+                    {{ email }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <strong>Mobile</strong>
+
+                    <hr />
+
+                    {{ mobile }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <div class="card shadow-sm">
+                  <div class="card-body">
+                    <strong>Address</strong>
+
+                    <hr />
+
+                    {{ address }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================= -->
+          <!-- DECLARATION -->
+          <!-- ========================= -->
+
+          <div class="section">
+            <h3 class="title">
+              <i class="fa-solid fa-file-signature"></i>
+
+              Declaration
+            </h3>
+
+            <div class="alert alert-light border">
+              I hereby declare that the information provided in this resume is
+              true, complete, and accurate to the best of my knowledge and
+              belief.
+            </div>
+
+            <br />
+
+            <div style="text-align: right">
+              <strong>{{ name }}</strong>
+
+              <br />
+
+              <small>Signature</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
